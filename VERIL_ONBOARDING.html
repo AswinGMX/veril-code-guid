@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veril.ai — Engineering Onboarding Guide</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}</style>
+<title>Veril.ai — Engineering Onboarding Guide</title>
+<style>
+  :root {
+    --accent: #7C3AED;
+    --accent-soft: #f3eefe;
+    --accent-line: #e2d6fb;
+    --ink: #161320;
+    --ink-soft: #4a4458;
+    --ink-faint: #7a7488;
+    --paper: #fbfafc;
+    --card: #ffffff;
+    --line: #e9e6f0;
+    --line-strong: #d8d3e4;
+    --ok: #157f4a;
+    --ok-bg: #e6f4ec;
+    --warn: #9a6400;
+    --warn-bg: #fbf0d9;
+    --stub: #a32f3a;
+    --stub-bg: #fbe8ea;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--sans); line-height: 1.6;
+    font-size: 15px; -webkit-font-smoothing: antialiased;
+  }
+  .layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); }
+  /* ---- Sidebar ---- */
+  nav.toc {
+    position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+    background: var(--ink); color: #cfc9dc; padding: 28px 22px 60px;
+  }
+  nav.toc .brand { display: flex; align-items: baseline; gap: 2px; font-size: 20px; font-weight: 700; color: #fff; letter-spacing: -0.02em; margin-bottom: 2px; }
+  nav.toc .brand b { color: var(--accent); }
+  nav.toc .brand-dot { color: var(--accent); }
+  nav.toc .tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: #8b84a0; margin-bottom: 26px; }
+  nav.toc a { display: block; color: #cfc9dc; text-decoration: none; padding: 5px 10px; border-radius: 7px; font-size: 13.5px; }
+  nav.toc a:hover { background: rgba(124,58,237,0.22); color: #fff; }
+  nav.toc a.sub { padding-left: 22px; font-size: 12.5px; color: #9b94ac; }
+  nav.toc .grp { font-size: 11px; text-transform: uppercase; letter-spacing: 0.13em; color: #6f6885; margin: 22px 0 7px 10px; }
+  nav.toc a:focus-visible, main a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* ---- Main ---- */
+  main { padding: 0 0 120px; max-width: 980px; }
+  .wrap { padding: 0 56px; }
+  header.hero {
+    padding: 64px 56px 40px; border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(900px 320px at 88% -40%, var(--accent-soft), transparent 70%),
+      var(--card);
+  }
+  header.hero h1 { font-size: 40px; line-height: 1.08; margin: 0 0 14px; letter-spacing: -0.03em; text-wrap: balance; }
+  header.hero p.lede { font-size: 18px; color: var(--ink-soft); margin: 0; max-width: 60ch; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .meta-row .chip { background: var(--card); border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 13px; font-size: 12.5px; color: var(--ink-soft); }
+  .meta-row .chip b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  section { padding-top: 52px; }
+  h2 { font-size: 26px; letter-spacing: -0.02em; margin: 0 0 6px; padding-top: 8px; }
+  h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 700; margin-right: 12px; }
+  h3 { font-size: 17.5px; margin: 32px 0 8px; letter-spacing: -0.01em; }
+  h4 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-faint); margin: 24px 0 8px; }
+  p { margin: 10px 0; }
+  .section-rule { height: 1px; background: linear-gradient(90deg, var(--accent-line), transparent); border: 0; margin: 4px 0 0; }
+  code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-soft); color: #5b25b0; padding: 1.5px 5px; border-radius: 5px; }
+  a.inline { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-line); }
+  a.inline:hover { border-color: var(--accent); }
+  ul, ol { padding-left: 22px; margin: 10px 0; }
+  li { margin: 5px 0; }
+  /* pills */
+  .pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; letter-spacing: 0.02em; white-space: nowrap; }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .pill.stub { background: var(--stub-bg); color: var(--stub); }
+  /* tables */
+  .tbl-wrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th { text-align: left; background: #f6f3fb; color: var(--ink-soft); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td code { white-space: nowrap; }
+  td.mono, .mono-col { font-family: var(--mono); font-size: 12px; }
+  /* cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 18px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .card h5 { margin: 0 0 4px; font-size: 15px; }
+  .card .port { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+  .card p { margin: 6px 0 0; font-size: 13px; color: var(--ink-soft); }
+  /* callout */
+  .note { border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 18px 0; font-size: 14px; }
+  .note.warn { border-color: var(--warn); background: var(--warn-bg); }
+  .note strong { color: var(--ink); }
+  /* flow diagram */
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0; font-family: var(--mono); font-size: 12.5px; }
+  .flow .step { background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; padding: 7px 12px; }
+  .flow .step.hl { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .flow .arr { color: var(--accent); font-weight: 700; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-soft); margin: 10px 0 0; }
+  pre { background: var(--ink); color: #e7e2f2; border-radius: 12px; padding: 16px 18px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; }
+  pre .c { color: #8f87a8; }
+  pre .k { color: #c9a6ff; }
+  footer { margin-top: 60px; padding: 30px 56px; border-top: 1px solid var(--line); color: var(--ink-faint); font-size: 13px; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.toc { position: static; height: auto; }
+    .wrap, header.hero, footer { padding-left: 24px; padding-right: 24px; }
+  }
+</style>
+
+<div class="layout">
+  <nav class="toc">
+    <div class="brand"><span class="brand-dot">V</span><b></b>eril.ai</div>
+    <div class="tag">Engineering Onboarding</div>
+    <a href="#overview">Overview</a>
+    <a href="#stack">Stack &amp; repo layout</a>
+    <a href="#lifecycle">Request lifecycle</a>
+    <a href="#crosscut">Cross-cutting concepts</a>
+
+    <div class="grp">Backend domains</div>
+    <a href="#auth" class="sub">Auth &amp; Identity</a>
+    <a href="#resume" class="sub">Resume &amp; AI parsing</a>
+    <a href="#assessment" class="sub">Assessment engine</a>
+    <a href="#proctoring" class="sub">ProctorGuard</a>
+    <a href="#proof" class="sub">Proof Chain (CEC)</a>
+    <a href="#recruiter" class="sub">Recruiter &amp; Matching</a>
+    <a href="#billing" class="sub">Credits &amp; Cost</a>
+    <a href="#platform" class="sub">Admin / Audit / Misc</a>
+
+    <div class="grp">Platform</div>
+    <a href="#ai" class="sub">AI provider layer</a>
+    <a href="#data" class="sub">Data model</a>
+    <a href="#infra" class="sub">Server, queues, sockets</a>
+    <a href="#frontend" class="sub">Frontend</a>
+
+    <div class="grp">Working here</div>
+    <a href="#status" class="sub">What's built vs stubbed</a>
+    <a href="#freshness" class="sub">Doc freshness map</a>
+    <a href="#start" class="sub">Where to start</a>
+  </nav>
+
+  <main>
+    <header class="hero" id="overview">
+      <h1>Veril.ai — the codebase, end to end</h1>
+      <p class="lede">A multi-tenant SaaS where candidates <strong>prove</strong> technical skills through AI-generated, AI-proctored assessments. Results are cryptographically sealed into a shareable proof; recruiters search and match verified candidates.</p>
+      <div class="meta-row">
+        <span class="chip">Turbo monorepo · <b>4</b> runnable services</span>
+        <span class="chip"><b>~38</b> backend modules</span>
+        <span class="chip"><b>~571</b> API files · <b>~503</b> web files</span>
+        <span class="chip"><b>~54</b> Prisma models</span>
+        <span class="chip">Generated <b>2026-06-30</b> from live code</span>
+      </div>
+    </header>
+
+    <div class="wrap">
+
+    <!-- ============ STACK ============ -->
+    <section id="stack">
+      <h2><span class="num">01</span>Stack &amp; repo layout</h2>
+      <hr class="section-rule">
+      <p>Everything lives under <code>veril-ai/</code> — an npm-workspaces + Turbo monorepo, Node ≥ 20. Four pieces actually run; the rest are shared libraries and tooling.</p>
+      <div class="cards">
+        <div class="card"><h5>apps/api</h5><span class="port">:3001 (8080 in cloud)</span><p>Express backend. Prisma, BullMQ, Socket.IO. Houses all ~38 domain modules.</p></div>
+        <div class="card"><h5>apps/web</h5><span class="port">:5173</span><p>React 18 + Vite + Tailwind. ~90 routes across candidate / recruiter / admin.</p></div>
+        <div class="card"><h5>services/resume-parser</h5><span class="port">:3002</span><p>Standalone Express + Gemini (Vertex AI). Resume → structured JSON.</p></div>
+        <div class="card"><h5>services/judge0-sandbox</h5><span class="port">—</span><p>Judge0 CE deployment for sandboxed code execution.</p></div>
+        <div class="card"><h5>packages/shared</h5><span class="port">@veril/shared</span><p>Zod schemas, types, constants, route contracts shared by FE + BE.</p></div>
+      </div>
+      <p><code>npm run dev</code> boots API + web + resume-parser in parallel via Turbo. Cloud Postgres &amp; Redis are pre-configured in <code>.env</code> — no Docker needed for normal dev.</p>
+    </section>
+
+    <!-- ============ LIFECYCLE ============ -->
+    <section id="lifecycle">
+      <h2><span class="num">02</span>The request lifecycle</h2>
+      <hr class="section-rule">
+      <p>Every authenticated API request flows through the same pipeline. Internalize this — it explains where auth, tenancy, validation, and errors are handled so you never re-implement them in a module.</p>
+      <div class="flow">
+        <span class="step">Helmet</span><span class="arr">→</span>
+        <span class="step">CORS</span><span class="arr">→</span>
+        <span class="step">requestId + logger</span><span class="arr">→</span>
+        <span class="step">JSON / cookie parse</span><span class="arr">→</span>
+        <span class="step hl">authenticate (JWT)</span><span class="arr">→</span>
+        <span class="step hl">tenant ALS context</span><span class="arr">→</span>
+        <span class="step">authorize(role)</span><span class="arr">→</span>
+        <span class="step">validate(Zod)</span><span class="arr">→</span>
+        <span class="step hl">controller</span><span class="arr">→</span>
+        <span class="step">service</span><span class="arr">→</span>
+        <span class="step">error handler</span>
+      </div>
+      <p>Inside a module the layering is strict and consistent across all ~38 modules:</p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Layer</th><th>File</th><th>Responsibility</th></tr>
+        <tr><td>Routes</td><td class="mono">module.routes.ts</td><td>Wire middleware chain: <code>rateLimit → authenticate → authorize → validate → controller</code></td></tr>
+        <tr><td>Controller</td><td class="mono">module.controller.ts</td><td>Extract from <code>req</code>, call service, <code>sendSuccess(res, data)</code>; <code>catch → next(err)</code>. No business logic.</td></tr>
+        <tr><td>Service</td><td class="mono">module.service.ts</td><td>All business logic. No req/res. Prisma queries, <code>Errors.*()</code> on failure, returns plain objects. <code>$transaction</code> for atomic multi-row writes.</td></tr>
+        <tr><td>Schema</td><td class="mono">module.schema.ts</td><td>Zod input validation (or imported from <code>@veril/shared</code>).</td></tr>
+      </table></div>
+      <p>Responses are always enveloped: <code>{ success, data, meta:{requestId,timestamp} }</code> or <code>{ success:false, error:{code,message}, meta }</code>. Use <code>sendSuccess</code> / <code>sendPaginated</code> / <code>sendError</code> from <code>shared/utils/response.ts</code>; throw via the <code>Errors</code> factory — never hand-roll a response shape.</p>
+    </section>
+
+    <!-- ============ CROSSCUT ============ -->
+    <section id="crosscut">
+      <h2><span class="num">03</span>Cross-cutting concepts (read before any module)</h2>
+      <hr class="section-rule">
+
+      <h3>Multi-tenancy — automatic, do not double-filter</h3>
+      <ul>
+        <li><strong>AsyncLocalStorage (ALS)</strong> wraps every request in a <code>TenantContext</code> (tenantId, userId, role, cached tenant config). Read it via <code>getCurrentTenant()</code>.</li>
+        <li><strong>Prisma middleware</strong> auto-injects <code>tenantId</code> into WHERE/CREATE for ~18 tenant-scoped models. <span class="pill warn">gotcha</span> Never manually filter by tenantId in service code — it's already applied.</li>
+        <li>One special tenant <code>veril-default</code> (<code>isGlobalCandidatePool=true</code>) holds <em>all</em> candidates; company tenants are isolated. Cross-tenant reads go through sanctioned helpers only: <code>withCandidatePoolAccess()</code>, <code>withAdminCrossTenantAccess()</code>, <code>withGlobalAdminScan()</code>.</li>
+        <li><span class="pill warn">gotcha</span> BullMQ jobs have <strong>no</strong> ALS — you must pass <code>tenantId</code> explicitly into job data.</li>
+      </ul>
+
+      <h3>Auth model</h3>
+      <ul>
+        <li>JWT access token (15 min) kept <strong>in memory</strong> on the frontend (never localStorage); refresh token (7d, 30d with remember-me) in an httpOnly cookie.</li>
+        <li>Token payload carries <code>{ sub, role, tenantId, plan, jti }</code>. The <code>jti</code> maps to an <code>ActiveSession</code>; revocation = blacklisting the <code>jti</code> in Redis (key <code>jti:&lt;id&gt;</code>). Fails <em>open</em> if Redis is down.</li>
+        <li>Roles: <code>CANDIDATE</code>, <code>RECRUITER</code>, <code>ADMIN</code>, <code>SUPER_ADMIN</code>. Guards: <code>authorize(...roles)</code>, then <code>enforceTenantMembership</code> (scopes ADMIN to own tenant), then <code>requireCompanyAdmin</code> (DB-checked flag).</li>
+        <li>One active session per candidate, with a cross-device <strong>session transfer</strong> approval flow (Device A approves, Device B claims).</li>
+      </ul>
+
+      <h3>The golden rules (hard-won, in CLAUDE.md / memory)</h3>
+      <ol>
+        <li>Tenant isolation is automatic — don't double-filter.</li>
+        <li>Assessment scoring is a <strong>deterministic formula</strong>, not AI.</li>
+        <li>AI outputs are untrusted — <strong>always</strong> validate with Zod at the boundary.</li>
+        <li>Proof chain: canonicalize before hashing; hash order matters (each layer chains the previous hash); <strong>never UPDATE a sealed proof</strong>.</li>
+        <li>Only one active resume per user (uploading deactivates the old one); resume locks after first assessment.</li>
+        <li>S3 URLs handed to the frontend are always short-lived presigned URLs.</li>
+      </ol>
+    </section>
+
+    <!-- ============ AUTH ============ -->
+    <section id="auth">
+      <h2><span class="num">04</span>Auth &amp; Identity</h2>
+      <hr class="section-rule">
+      <div class="tbl-wrap"><table>
+        <tr><th>Module</th><th>Status</th><th>What it owns</th></tr>
+        <tr><td class="mono">auth</td><td><span class="pill ok">complete</span></td><td>~23 endpoints: register (candidate/recruiter), login, Google OAuth, refresh/rotate, logout(-all), email verify (OTP), password reset/change, session-transfer (approve/deny/poll/force-signin/complete), account recovery &amp; restore for soft-deleted accounts.</td></tr>
+        <tr><td class="mono">user</td><td><span class="pill ok">complete</span></td><td>Profile CRUD, avatar (sharp resize 256², S3), sessions list/revoke, GDPR export + account deletion (OTP, 30-day proof grace period), notification prefs, recruiter profile, face-verification capture &amp; status.</td></tr>
+        <tr><td class="mono">identity</td><td><span class="pill ok">complete</span></td><td>Face liveness: custom blink/turn challenges <em>and</em> AWS Rekognition Face Liveness; presentation-attack (spoof) detection; face match vs stored avatar (85% threshold). Degrades gracefully if Rekognition unconfigured.</td></tr>
+        <tr><td class="mono">tenant</td><td><span class="pill ok">complete</span></td><td>Tenant admin: CRUD, per-tenant feature flags &amp; email-template overrides (sanitized HTML), recruiter invite/approve/reject workflow, credit packs, public company-name lookup (recruiter signup autocomplete).</td></tr>
+      </table></div>
+      <div class="note"><strong>Recruiter approval workflow</strong> is a recurring theme: self-signup → <code>PENDING</code> (login blocked) → ADMIN approves → activation email with set-password token. Company branding is editable only by a recruiter whose <code>RecruiterProfile.isCompanyAdmin = true</code> — and that's re-checked server-side every request.</div>
+    </section>
+
+    <!-- ============ RESUME ============ -->
+    <section id="resume">
+      <h2><span class="num">05</span>Resume &amp; AI parsing</h2>
+      <hr class="section-rule">
+      <p>The resume is the gate to everything: <strong>no parsed resume → no assessment.</strong> Skills extracted here become the assessable skill set.</p>
+      <div class="flow">
+        <span class="step">upload → S3</span><span class="arr">→</span>
+        <span class="step">BullMQ <code>resume-processing</code></span><span class="arr">→</span>
+        <span class="step hl">resume-parser µservice</span><span class="arr">→</span>
+        <span class="step">Gemini extract</span><span class="arr">→</span>
+        <span class="step">Zod validate</span><span class="arr">→</span>
+        <span class="step">normalized tables + UserSkills</span>
+      </div>
+      <div class="tbl-wrap"><table>
+        <tr><th>Piece</th><th>Notes</th></tr>
+        <tr><td class="mono">resume module</td><td>Upload (PDF/DOC/DOCX ≤5MB, MIME + magic-byte checks), analyze, parsed-results, skill review, activate, proof-resume PDF (Puppeteer + QR). Resume <strong>locks</strong> after first assessment — afterwards candidates can only <em>append</em> experience/education/cert rows.</td></tr>
+        <tr><td class="mono">resume-parser µservice</td><td>Service-key auth (<code>X-SERVICE-KEY</code>). PDF sent natively to Gemini; DOC/DOCX text-extracted first. <code>temperature=0</code> (deterministic). <strong>Mandatory domain gate</strong>: <code>isTechnical</code> must be true or the resume is rejected (per-tenant <code>skipTechCheck</code> override). Extracts <em>technical skills only</em>. Models: <code>gemini-2.5-flash</code> primary, <code>2.5-pro</code> fallback.</td></tr>
+        <tr><td class="mono">skill module</td><td><span class="pill ok">complete</span> Catalog + categories (Redis-cached 1h), alias-aware search (8 term variants per query), user-skill CRUD. Verified skills can't be removed.</td></tr>
+        <tr><td class="mono">catalog-support</td><td><span class="pill ok">complete</span> SUPER_ADMIN governance of the skill catalog: AI eligibility judgment (can this skill be coded / queried / design-tested?), Judge0 language mapping, alias generation, capability-flag bulk-flip with dry-run, full audit trail.</td></tr>
+      </table></div>
+      <p>Parsed data lands in <strong>normalized tables</strong> (not just JSON): <code>ResumePersonalInfo</code>, <code>ResumeExperience</code>, <code>ResumeEducation</code>, <code>ResumeCertification</code>, <code>ResumeSuggestedRole</code>. Skills matched against <code>SkillCatalog</code> → <code>UserSkill</code> rows.</p>
+    </section>
+
+    <!-- ============ ASSESSMENT ============ -->
+    <section id="assessment">
+      <h2><span class="num">06</span>Assessment engine <span class="pill ok" style="font-size:11px;vertical-align:middle">core</span></h2>
+      <hr class="section-rule">
+      <p>The most complex subsystem. It plans a multi-skill assessment, generates questions with AI, grades them, runs three outcome gates, and seals a proof. Scoring is deterministic — AI only <em>generates</em> and <em>evaluates open-ended</em> answers.</p>
+
+      <h4>Lifecycle &amp; session states</h4>
+      <div class="flow">
+        <span class="step">plan</span><span class="arr">→</span>
+        <span class="step">setup</span><span class="arr">→</span>
+        <span class="step">consent</span><span class="arr">→</span>
+        <span class="step hl">start <small>(N+3 prefetch)</small></span><span class="arr">→</span>
+        <span class="step hl">begin <small>(timer + charge)</small></span><span class="arr">→</span>
+        <span class="step">answer ↔ run-code ↔ snapshot</span><span class="arr">→</span>
+        <span class="step hl">complete</span><span class="arr">→</span>
+        <span class="step">results</span>
+      </div>
+      <p><code>start</code> generates the first batch of questions synchronously (parallel per skill via <code>Promise.allSettled</code>) and enqueues the rest to a background worker — the <strong>N+3 prefetch</strong>. <code>begin</code> is a separate, cheap call that flips to <code>IN_PROGRESS</code>, anchors the timer, and charges credits (idempotent).</p>
+
+      <h4>Key files in <code>modules/assessment/</code></h4>
+      <div class="tbl-wrap"><table>
+        <tr><th>File</th><th>Role</th></tr>
+        <tr><td class="mono">assessment-planner.ts</td><td>Builds the per-skill plan: skill eligibility gates (resume evidence, implementation/architecture readiness), capability inference, system-difficulty resolution, slot filling, question-ordering guarantees (q1 = warm-up MCQ, coding by q2, etc.).</td></tr>
+        <tr><td class="mono">difficulty-profiles.ts</td><td>Config-driven slot templates per difficulty (EASY/MEDIUM/HARD) × <em>CapabilityBand</em> (THEORY/CODE/DESIGN/FULL) × <em>CompositionFamily</em>. <code>COMPOSITION_POLICY_VERSION = 2</code>.</td></tr>
+        <tr><td class="mono">blueprint.ts</td><td>Frozen per-(skill×band) question envelope — deterministic Build / Task / Hardened-MCQ slot structure, cached durably (QuestionCache) + Redis.</td></tr>
+        <tr><td class="mono">question-generator.ts</td><td>Parallel AI generation → Zod-validate → dedup. <code>contentHash</code> (SHA-256) gives 30-day <strong>cross-session dedup</strong> so a user never re-sees a question. Write-through Redis cache.</td></tr>
+        <tr><td class="mono">adaptive-difficulty.ts</td><td>Mid-assessment difficulty adjustment from the last 3 scorable results × a time factor, dampened in later batches, clamped 1–10.</td></tr>
+        <tr><td class="mono">assessment-scoring.util.ts</td><td>Deterministic difficulty-weighted score; <code>PROOF_THRESHOLD = 70</code>; proficiency from a 4×4 (score-band × difficulty-band) matrix.</td></tr>
+        <tr><td class="mono">gates/compose.ts</td><td>Three-gate sealing (below).</td></tr>
+      </table></div>
+
+      <h4>Scoring</h4>
+      <p>Difficulty weights run a curve from <strong>0.60</strong> (d1) through <strong>1.00</strong> (d6, the anchor) to <strong>1.50</strong> (d10). Score = Σ(weight·score)/Σ(weight) × 100. So 100% on easy questions can score lower than 60% on hard ones — hard work wins.</p>
+
+      <h4>Three gates → outcome (a proof seals only if all pass)</h4>
+      <div class="tbl-wrap"><table>
+        <tr><th>Gate</th><th>Passes when</th></tr>
+        <tr><td>1 · Sample sufficiency</td><td>Minimum question + answered counts per type are met (full blueprint).</td></tr>
+        <tr><td>2 · Score</td><td>Weighted overall score ≥ 70.</td></tr>
+        <tr><td>3 · Integrity</td><td>No terminal violation; optional integrity-score floor.</td></tr>
+      </table></div>
+      <p>Outcomes by precedence: <code>SESSION_INTERRUPTED</code> · <code>INTEGRITY_BLOCKED</code> · <code>DEMONSTRATED_NOT_SEALED</code> / <code>INSUFFICIENT_SAMPLE</code> · <code>FAILED_SCORE</code> · <code>SEALED</code>. Only <code>SEALED</code> produces a proof.</p>
+
+      <h4>Code execution</h4>
+      <p><code>code-execution</code> <span class="pill ok">complete</span> wraps function-based solutions in a stdin/stdout test harness (Python, JS/TS, Java, Go, Rust, C/C++, SQL) and runs them on Judge0 with a local-CLI fallback. A generation-time <em>self-test</em> gate rejects ungradeable questions before candidates ever see them. <code>practice</code> module is <span class="pill stub">stubbed</span>.</p>
+    </section>
+
+    <!-- ============ PROCTORING ============ -->
+    <section id="proctoring">
+      <h2><span class="num">07</span>ProctorGuard — proctoring &amp; integrity</h2>
+      <hr class="section-rule">
+      <p>Patented integrity system (CAS — Cognitive Authenticity Scoring). A frontend SDK streams events; the backend scores them.</p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Module</th><th>Status</th><th>Owns</th></tr>
+        <tr><td class="mono">proctoring</td><td><span class="pill ok">complete</span></td><td>Real-time event recording (single + batch ≤50), face-check vs calibration, integrity score/level, post-assessment integrity report, candidate appeal, admin-tunable event config, chunked S3 recording upload.</td></tr>
+        <tr><td class="mono">proctorguard</td><td><span class="pill ok">complete</span></td><td>R1 personal-baseline calibration (Rekognition face-quality) + keystroke-dynamics analysis (5 weighted signals: zero-corrections, uniform rhythm, excessive bursts, linear entry, impossibly-fast typing).</td></tr>
+        <tr><td class="mono">health-check</td><td><span class="pill ok">complete</span></td><td>Engineer-facing proctoring lab for tuning thresholds against real AWS calls.</td></tr>
+      </table></div>
+      <h4>Scoring model (V4, flat)</h4>
+      <p><code>score = max(0, 100 − Σ points deducted)</code>. ~45 event types across <strong>5 categories</strong> — identity, focus, behavioral, environment, originality. Point examples: <code>GAZE_AWAY</code> 5 · <code>TAB_SWITCH</code> 15 · <code>DEVTOOLS_OPEN</code> 25 (instant terminate) · <code>FACE_MISMATCH</code> / <code>API_TAMPERED</code> 50 · advanced-proctoring OS violations (remote desktop, virtual camera) 100. Level: HIGH ≥90 · MEDIUM ≥70 · LOW ≥60 · <strong>FLAGGED</strong> &lt;60. Three INTENTIONAL events (tab-switch/focus-lost/copy-paste) auto-terminate on the 3rd strike.</p>
+      <p>Frontend SDK lives in <code>apps/web/src/modules/proctorguard/</code>: a <code>ProctorGuard</code> orchestrator with 5 monitors (camera/MediaPipe FaceLandmarker, keystroke, gaze, audio, environment), a state machine (<code>IDLE→CALIBRATING→READY→ACTIVE→SUBMITTING→COMPLETED</code>), and adaptive FULL/BALANCED/MINIMAL degradation by device capability. An optional native <strong>helper bridge</strong> (localhost:53231) detects OS-level threats (VMs, screen casting, multiple displays).</p>
+    </section>
+
+    <!-- ============ PROOF ============ -->
+    <section id="proof">
+      <h2><span class="num">08</span>Proof Chain (CEC) &amp; digital resume</h2>
+      <hr class="section-rule">
+      <p>Patented Cryptographic Evidence Chain. When an assessment seals, evidence is hashed into a tamper-evident chain and Ed25519-signed.</p>
+      <pre><span class="c"># Each layer hashes its own canonical JSON + the previous layer's hash</span>
+Hash_A = SHA256(canonical(<span class="k">AssessmentEvidence</span>))                  <span class="c"># questions, scores</span>
+Hash_B = SHA256(canonical(<span class="k">IntegrityEvidence</span>)  + Hash_A)        <span class="c"># integrity score, flags</span>
+Hash_C = SHA256(canonical(<span class="k">PracticeEvidence</span>)   + Hash_B)        <span class="c"># may be empty</span>
+Hash_D = SHA256(canonical(<span class="k">DifficultyEvidence</span>) + Hash_C)        <span class="c"># adaptive trace</span>
+Hash_Composite = SHA256(canonical(<span class="k">Metadata</span>) + Hash_D)
+Signature      = Ed25519(Hash_Composite)        <span class="c"># key from env / Secret Manager</span></pre>
+      <div class="tbl-wrap"><table>
+        <tr><th>Module</th><th>Status</th><th>Owns</th></tr>
+        <tr><td class="mono">proof-chain</td><td><span class="pill ok">complete</span></td><td>Builder (state machine S0→S7), verifier (recompute + signature check), Ed25519 signer, RFC-8785 canonicalization, public <code>/verify</code> + ATS payload, <code>.well-known/proof-signing-key</code>.</td></tr>
+        <tr><td class="mono">progressive-proof</td><td><span class="pill ok">complete</span></td><td>Topic 20: cross-session tier accumulation (BEGINNER→INTERMEDIATE→PRO→EXPERT) + "Veril Verdict" state (VERILIFIED / VERIFIED_WITH_CAUTION / UNVERIFIED / INSUFFICIENT). Anti-gaming volume caps per difficulty band.</td></tr>
+        <tr><td class="mono">digital-resume</td><td><span class="pill ok">complete</span></td><td>AI-narrative skill profile + a resume-level composite Ed25519 root so an entire resume verifies as one unit. Shareable via token.</td></tr>
+        <tr><td class="mono">public</td><td><span class="pill ok">complete</span></td><td>Unauthenticated proof / resume / job verification pages + OG share images. Rate-limited 60/min/IP.</td></tr>
+      </table></div>
+      <div class="note warn"><strong>Wave 5 gotcha:</strong> Postgres JSONB normalizes floats (e.g. <code>2.099…→2.1</code>), which breaks hash re-canonicalization. Sealed proofs now store canonical evidence as verbatim <strong>TEXT</strong> columns; the verifier hashes those directly. Legacy proofs fall back to <code>canonicalize(JSONB)</code> and are flagged <code>legacyFallbackUsed</code>.</div>
+    </section>
+
+    <!-- ============ RECRUITER ============ -->
+    <section id="recruiter">
+      <h2><span class="num">09</span>Recruiter portal &amp; matching</h2>
+      <hr class="section-rule">
+      <p>The layer built <em>after</em> March 2026 (the older docs still call it "roadmap"). Candidates live in the global pool; jobs live in recruiter tenants; matching is cross-tenant.</p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Module</th><th>Status</th><th>Owns</th></tr>
+        <tr><td class="mono">matching</td><td><span class="pill ok">complete</span></td><td>Core scoring engine (library, no endpoints). Query-on-read with a 500-row family pool cap + lazy materialization — never an O(N×M) precompute.</td></tr>
+        <tr><td class="mono">recruiter</td><td><span class="pill ok">complete</span></td><td>Job lifecycle (draft→publish→pause→resume→close), AI JD extraction, profile/branding, OTP-gated email change &amp; suspend, SSE event stream.</td></tr>
+        <tr><td class="mono">recruiter-company</td><td><span class="pill ok">complete</span></td><td>Company-admin dashboard: multi-recruiter management, candidate stats, approval queue, bulk invites.</td></tr>
+        <tr><td class="mono">recruiter-matches / candidate-matches</td><td><span class="pill ok">complete</span></td><td>Both sides of the match feed + engagement state + identity-reveal control.</td></tr>
+        <tr><td class="mono">applications</td><td><span class="pill ok">complete</span></td><td>Wave 3 "Loop": applications, proof requests, recruiter↔candidate messaging, pipeline, outreach.</td></tr>
+        <tr><td class="mono">jobs</td><td><span class="pill ok">complete</span></td><td>External job feed (TheirStack), JD skill extraction, candidate feed scoring (reuses matching engine).</td></tr>
+        <tr><td class="mono">bulk-invite</td><td><span class="pill ok">complete</span></td><td>Bulk candidate invite via a shared Google Drive folder → ingest → extract → onboard (4 BullMQ queues).</td></tr>
+        <tr><td class="mono">repository</td><td><span class="pill ok">complete</span></td><td>Recruiter candidate search by verified skill.</td></tr>
+        <tr><td class="mono">roles</td><td><span class="pill warn">partial</span></td><td>Role-family / seniority suggestions &amp; target tracking.</td></tr>
+        <tr><td class="mono">candidate-insights · reports</td><td><span class="pill stub">stub</span></td><td>Analytics dashboards — routes only.</td></tr>
+      </table></div>
+      <h4>Match score</h4>
+      <p>Three weighted axes: <strong>Title 30%</strong> (role-title cosine similarity) + <strong>Skills 55%</strong> (verified-skill coverage of required skills) + <strong>Experience 15%</strong> (seniority proximity). Eligibility gates: title similarity &gt; 0.2, ≥1 required skill, ≥1 matching skill. <code>CandidateJobEngagement</code> is the source of truth for status (NEW→VIEWED→SHORTLISTED/REJECTED/DISMISSED); match rows are materialized on demand. Candidate PII is anonymized until reveal, through a single <code>projectCandidatesForRecruiter()</code> chokepoint.</p>
+    </section>
+
+    <!-- ============ BILLING ============ -->
+    <section id="billing">
+      <h2><span class="num">10</span>Credits, entitlements &amp; cost</h2>
+      <hr class="section-rule">
+      <div class="tbl-wrap"><table>
+        <tr><th>Module</th><th>Status</th><th>Owns</th></tr>
+        <tr><td class="mono">entitlement</td><td><span class="pill warn">partial</span></td><td>Credit wallet + append-only ledger is <span class="pill ok">complete</span> (atomic, idempotent, optimistic-locked <code>version</code> spend; PURCHASE/SPEND/REFUND/FREE_GRANT). Razorpay order→confirm→webhook is live. Subscription plan / usage-meter gate is still stubbed.</td></tr>
+        <tr><td class="mono">cost-center</td><td><span class="pill warn">partial</span></td><td>SUPER_ADMIN platform cost tracking. Reads (catalog, summary, daily rollups) complete; ledger/rate-card mutations in progress. Source priority: cloud billing &gt; usage rollup &gt; manual ledger, de-duped per item/day.</td></tr>
+      </table></div>
+      <div class="note">An assessment <code>begin</code> charges the candidate. The charge path is: free-attempt budget → credits → block. Idempotency is enforced by unique constraints on <code>(sessionId, kind)</code> and <code>(paymentId, kind)</code> so retries never double-charge.</div>
+    </section>
+
+    <!-- ============ PLATFORM MODULES ============ -->
+    <section id="platform">
+      <h2><span class="num">11</span>Admin, audit &amp; the rest</h2>
+      <hr class="section-rule">
+      <div class="tbl-wrap"><table>
+        <tr><th>Module</th><th>Status</th><th>Owns</th></tr>
+        <tr><td class="mono">admin</td><td><span class="pill ok">complete</span></td><td>Platform dashboard, skill/prompt catalog, user management, security remediation (revoke sessions, fix anomalies), integrity review queue, recording playback, candidate hard-delete (SUPER_ADMIN, 3-step OTP), account archives.</td></tr>
+        <tr><td class="mono">audit</td><td><span class="pill ok">complete</span></td><td>Immutable audit log (defensive — never blocks user flow, redacts secrets), anomaly detection, AI natural-language query + row explanation + anomaly narration, streaming CSV export.</td></tr>
+        <tr><td class="mono">notification</td><td><span class="pill ok">complete</span></td><td>In-app notifications + announcement CRUD. Uses an outbox pattern (<code>PendingNotification</code>) for reliable async fan-out.</td></tr>
+      </table></div>
+    </section>
+
+    <!-- ============ AI ============ -->
+    <section id="ai">
+      <h2><span class="num">12</span>AI provider layer</h2>
+      <hr class="section-rule">
+      <p>All AI goes through one service so providers, fallback, and validation are centralized. <code>modules/ai/</code> exposes <strong>no HTTP endpoints</strong> — other modules call <code>aiService.call&lt;T&gt;(capability, input)</code>.</p>
+      <pre><span class="c">// 1.</span> aiService.call(<span class="k">'generateMCQ'</span>, input)
+<span class="c">// 2.</span> route to primary provider → on transient error, fallback provider
+<span class="c">// 3.</span> validate output against the capability's Zod schema  <span class="c">// untrusted!</span>
+<span class="c">// 4.</span> return typed, validated object</pre>
+      <ul>
+        <li><strong>Gemini</strong> (Vertex AI, <code>@google/genai</code>) is the active primary for generation &amp; classification; <code>gemini-3.1-flash-lite</code> primary / <code>gemini-3-flash-preview</code> fallback in the API.</li>
+        <li><strong>Anthropic</strong> provider is still a <span class="pill stub">stub</span> — it's the configured fallback for evaluation capabilities, so those calls fail over to Gemini until it's implemented.</li>
+        <li>~27 capabilities (generate MCQ / coding / SQL / architecture / debugging / schema, validateQuestion, evaluateCode/Design, parseJD, normalizeRole, audit narration…).</li>
+        <li>Resilience: per-process semaphore (≤12 concurrent), per-provider circuit breaker, retry-with-jitter on transient errors only, Zod validation <em>outside</em> the retry (a schema failure triggers fallback, not a retry).</li>
+      </ul>
+    </section>
+
+    <!-- ============ DATA ============ -->
+    <section id="data">
+      <h2><span class="num">13</span>Data model</h2>
+      <hr class="section-rule">
+      <p>~54 Prisma models in <code>apps/api/prisma/schema.prisma</code>, grouped by domain. ~18 are tenant-scoped (auto-filtered).</p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Domain</th><th>Key models</th></tr>
+        <tr><td>Identity &amp; tenant</td><td class="mono-col">Tenant, User, UserProfile, RefreshToken, OAuthAccount, EmailVerification, ActiveSession, SessionTransferRequest</td></tr>
+        <tr><td>Resume &amp; skills</td><td class="mono-col">Resume, ParsedResumeData, ResumePersonalInfo, ResumeExperience, ResumeEducation, ResumeCertification, ResumeSuggestedRole, SkillCatalog, SkillCategory, UserSkill, UserTargetRole</td></tr>
+        <tr><td>Assessment</td><td class="mono-col">AssessmentSession, AssessmentPipelineState, AssessmentQuestion, AssessmentAnswer, CodeSnapshot, AssessmentScore, QuestionCache, SkillAttemptLedger</td></tr>
+        <tr><td>Integrity &amp; proctoring</td><td class="mono-col">ProctoringConsent, EnvironmentCheck, FaceRegistration, FaceVerification, ProctoringRecording, KeystrokeSummary, CalibrationProfile, IntegrityEvent, IntegrityScore, IntegrityReport, CandidateAppeal, OralVerification, Layer4AnalysisResult</td></tr>
+        <tr><td>Proof &amp; credentials</td><td class="mono-col">SkillProof, DigitalResume, DigitalResumeShare/ResumeShare, TierPromotionLog</td></tr>
+        <tr><td>Credits &amp; billing</td><td class="mono-col">CreditWallet, CreditTransaction, CreditPack, CreditOrder/AttemptPaymentGrant, Plan, UserSubscription, UsageEvent, UsageMeter</td></tr>
+        <tr><td>Recruiting &amp; jobs</td><td class="mono-col">RecruiterProfile, JobPosting, JobPostingEdit, Job, JobIngestionRun, JobSkill, CandidateJobMatch, CandidateJobEngagement, CandidateSavedJob, Application, ApplicationActivity, Message, ProofRequest, ProofRequestAttachedProof, BulkInviteRun, BulkInviteItem</td></tr>
+        <tr><td>Cost (platform-level)</td><td class="mono-col">CostCatalog, CostRateCard, CostDailyRollup, CostLedgerEntry, CostSettings</td></tr>
+        <tr><td>System &amp; notifications</td><td class="mono-col">AuditLog, AuditAnomaly, AnomalyAlertDelivery, AuditActionResourceDaily, TenantSummary, Notification, NotificationPreference, PendingNotification, PromptTemplate, SystemConfig, AccountArchive</td></tr>
+      </table></div>
+    </section>
+
+    <!-- ============ INFRA ============ -->
+    <section id="infra">
+      <h2><span class="num">14</span>Server, queues &amp; sockets</h2>
+      <hr class="section-rule">
+      <h4>Entry points</h4>
+      <p><code>apps/api/src/server.ts</code> — Express + Socket.IO. On boot: init Ed25519 signing keys, resolve global candidate-pool tenant, register event subscribers (notifications, audit), start BullMQ workers (unless split-fleet), start session sweepers (stale IN_PROGRESS → INTERRUPTED). <code>worker.ts</code> runs the same workers as a separate Cloud Run service when <code>RUN_WORKERS_IN_API=false</code>.</p>
+      <h4>BullMQ — 17 queues, 12 live workers</h4>
+      <p>All implemented (none stubbed): <code>resume-processing</code>, <code>ai-generation</code>, <code>assessment-scoring</code>, <code>proof-sealing</code>, <code>integrity-report</code>, <code>code-evaluation</code>, <code>job-quality-recompute</code>, 4× <code>bulk-invite-*</code>, plus <code>notifications</code>, <code>cleanup</code>, <code>analytics</code>. <span class="pill warn">gotcha</span> The older memory file says "no workers exist" — that's stale; workers are live.</p>
+      <h4>Socket.IO (<code>/ws</code>)</h4>
+      <p>JWT-authed, Redis adapter for multi-instance fan-out, per-user rooms. Handlers: assessment (timer-sync, code-snapshot, integrity-event — rate-limited per type), notifications, messaging. Server→client events include <code>resume:parse-progress/complete</code>, <code>assessment:questions-ready</code>, <code>assessment:timer-correction</code>, <code>assessment:force-submit</code>, <code>loop:event</code>, <code>message:new</code>.</p>
+      <h4>Shared utilities (<code>shared/utils</code>)</h4>
+      <p><code>errors.ts</code> (Errors factory) · <code>response.ts</code> · <code>crypto.ts</code> (hash/JWT/field-encrypt/OTP) · <code>s3.ts</code> (always <code>getPresignedUrl</code>) · <code>rekognition.ts</code> · <code>email.ts</code> (Resend/SES) · <code>pagination.ts</code> · <code>logger.util.ts</code> (Pino, redacts secrets) · event bus (in-process EventEmitter).</p>
+    </section>
+
+    <!-- ============ FRONTEND ============ -->
+    <section id="frontend">
+      <h2><span class="num">15</span>Frontend</h2>
+      <hr class="section-rule">
+      <p>Bootstrap: <code>main.tsx</code> → ErrorBoundary → ReCaptcha → React-Query → BrowserRouter → AuthProvider → FeatureFlagsProvider → App. ~90 routes behind role guards.</p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Concern</th><th>Where</th></tr>
+        <tr><td>Auth state</td><td><code>contexts/AuthContext.tsx</code> — token in memory; silent refresh on mount (deduped across StrictMode); clears React-Query cache on user change to prevent cross-user leaks.</td></tr>
+        <tr><td>Other contexts</td><td>FeatureFlags (fail-closed), ProctoringSession (helper bridge + system-check gate), DashboardAlerts, RightSidebar, Maximize.</td></tr>
+        <tr><td>API layer</td><td><code>services/api.ts</code> (axios, baseURL <code>/api/v1</code>, 401→refresh→retry interceptor) + ~20 typed <code>*.api.ts</code> clients.</td></tr>
+        <tr><td>Route guards</td><td><code>ProtectedRoute</code> (role + onboarding: face-verified, resume-parsed, job-prefs), <code>CompanyAdminRoute</code>, <code>RequireSystemCheck</code>.</td></tr>
+        <tr><td>Assessment UI</td><td>Fullscreen, <em>outside</em> DashboardLayout, inside ProctoringSessionProvider. Per-type renderers: MCQ, Coding (Monaco), Database (SQL), SchemaDesign (React Flow ER builder), Architecture, Debugging.</td></tr>
+      </table></div>
+      <div class="note warn"><strong>Frontend gotcha (from memory):</strong> never swap the <code>&lt;Outlet&gt;</code> parent tree with a ternary — it unmounts/remounts and breaks context state. The dashboard toggles sidebars via CSS <code>hidden</code> instead. Design system: primary <code>#7C3AED</code>, Lexend Deca, rounded card 14px / input·btn 12px, 3-column 268px│flex│268px layout, max-width 1440px.</div>
+    </section>
+
+    <!-- ============ STATUS ============ -->
+    <section id="status">
+      <h2><span class="num">16</span>What's built vs stubbed</h2>
+      <hr class="section-rule">
+      <div class="legend">
+        <span><span class="pill ok">complete</span> production-ready</span>
+        <span><span class="pill warn">partial</span> core done, gaps remain</span>
+        <span><span class="pill stub">stub</span> routes exist, logic TODO</span>
+      </div>
+      <div class="tbl-wrap"><table>
+        <tr><th>Area</th><th>State</th></tr>
+        <tr><td>Auth · identity · user · tenant</td><td><span class="pill ok">complete</span></td></tr>
+        <tr><td>Resume + parser · skill · catalog-support</td><td><span class="pill ok">complete</span></td></tr>
+        <tr><td>Assessment · code-execution · scoring · gates</td><td><span class="pill ok">complete</span></td></tr>
+        <tr><td>Proctoring · proctorguard · health-check</td><td><span class="pill ok">complete</span></td></tr>
+        <tr><td>Proof-chain · progressive-proof · digital-resume · public</td><td><span class="pill ok">complete</span></td></tr>
+        <tr><td>Recruiter · matching · applications · jobs · bulk-invite · repository · admin · audit · notification</td><td><span class="pill ok">complete</span></td></tr>
+        <tr><td>Entitlement (credits done, subscription gate)</td><td><span class="pill warn">partial</span></td></tr>
+        <tr><td>Cost-center (reads done, mutations)</td><td><span class="pill warn">partial</span></td></tr>
+        <tr><td>Roles</td><td><span class="pill warn">partial</span></td></tr>
+        <tr><td>Practice · candidate-insights · reports</td><td><span class="pill stub">stub</span></td></tr>
+        <tr><td>Anthropic AI provider</td><td><span class="pill stub">stub</span></td></tr>
+      </table></div>
+    </section>
+
+    <!-- ============ FRESHNESS ============ -->
+    <section id="freshness">
+      <h2><span class="num">17</span>Doc freshness map (read this before trusting a doc)</h2>
+      <hr class="section-rule">
+      <p>The repo has a lot of documentation at different ages. Useful, but verify against code:</p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Doc</th><th>Dated</th><th>Trust</th></tr>
+        <tr><td class="mono">.claude/memory/*.md</td><td>Feb 2026</td><td>Patterns &amp; conventions still accurate. Module list &amp; "no workers / AI stubbed" claims are <strong>stale</strong> — half the modules and the worker fleet didn't exist yet.</td></tr>
+        <tr><td class="mono">docs/PROJECT_STATE.md</td><td>Mar 2026</td><td>Good through PR #52. Calls recruiter/matching "roadmap" — but that whole layer is now built. Behind current code.</td></tr>
+        <tr><td class="mono">docs/*.md (specs)</td><td>varies</td><td>~40 spec/handoff docs (PRD v2, ProctorGuard releases, Match Rework, Cost Center, Wave 3 loop). Authoritative for <em>intent</em>; cross-check implementation.</td></tr>
+        <tr><td>This guide</td><td>Jun 30 2026</td><td>Generated from a full live-code sweep of all ~38 modules.</td></tr>
+      </table></div>
+    </section>
+
+    <!-- ============ START ============ -->
+    <section id="start">
+      <h2><span class="num">18</span>Where to start as a new developer</h2>
+      <hr class="section-rule">
+      <ol>
+        <li><strong>Run it.</strong> <code>npm install</code> → <code>npm run dev</code> (cloud DB/Redis pre-wired). Log in as a seeded account (see <code>docs/QA_TEST_ACCOUNTS.md</code>).</li>
+        <li><strong>Trace one full vertical</strong> end to end — it teaches the whole architecture: upload a resume → watch it parse (resume-parser + BullMQ + socket progress) → start an assessment → answer questions → complete → see the sealed proof. Read each module's <code>.routes.ts</code> then <code>.service.ts</code> as you go.</li>
+        <li><strong>Learn the spine</strong> in this order: the request lifecycle (§2) → tenancy + auth (§3) → the assessment engine (§6), which touches AI, proctoring, scoring, and proofs all at once.</li>
+        <li><strong>Read the conventions</strong> in <code>.claude/memory/architecture.md</code> before writing code — the service/controller/error/response patterns are uniform and expected.</li>
+        <li><strong>Make your first change in a complete module</strong> (auth, skill, resume) rather than a stubbed one, so the surrounding patterns guide you.</li>
+        <li>Tests: <code>npm test</code> (Vitest, ~260 tests). Type-check with <code>npm run typecheck</code>. Prisma client regen after schema edits: <code>npm run db:generate</code>.</li>
+      </ol>
+      <div class="note">Want to go deeper on any one module? That's the next step — say which (e.g. "walk me through the assessment engine") and I'll take you through it function by function, in the actual code.</div>
+    </section>
+
+    </div><!-- /wrap -->
+    <footer>
+      Veril.ai engineering onboarding · generated 2026-06-30 from a live sweep of <code>apps/api</code>, <code>apps/web</code>, <code>services/</code> and <code>packages/shared</code>. Pills reflect implementation state at sweep time — always confirm against current code before relying on a module being complete.
+    </footer>
+  </main>
+</div>
+
+</body>
+</html>
